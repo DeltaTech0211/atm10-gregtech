@@ -52,6 +52,7 @@ Prism setting (Edit Instance → Settings → Custom commands):
 |---|---|
 | `prelaunch.sh` | Prism pre-launch hook: runs `install.sh`, logs to `prelaunch.log` |
 | `install.sh` | applies everything |
+| `ftb_essentials.py` | FTB Essentials: no /rtp or /back cooldown, /back any time, 50 homes |
 | `merge_configs.py` | merges TeezTech's GT settings into ATM10's Almost Unified config |
 | `copy_assets.py` | copies textures, models and names for the KubeJS items GT scripts register |
 | `edit_atm10.py` | comments out ATM10's Greg Star removals |

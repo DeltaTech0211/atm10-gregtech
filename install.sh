@@ -39,6 +39,7 @@ cp "$REPO/config/geore-common.toml" "$REPO/config/geore-client.toml" "$A/config/
 # AllTheLeaks locks recipe ItemStacks; GT electric items write to theirs and crash the server on world load
 sed -i 's/"ingredientDedupe": true/"ingredientDedupe": false/' "$A/config/alltheleaks.json"
 python -I "$HERE/merge_configs.py" "$REPO/config/almostunified" "$A/config/almostunified"
+python -I "$HERE/ftb_essentials.py" "$A/config/ftbessentials.snbt"
 
 echo "== kubejs scripts"
 mkdir -p "$K/startup_scripts/gregsky" "$K/server_scripts/gregsky" "$K/server_scripts/mods/geore"
