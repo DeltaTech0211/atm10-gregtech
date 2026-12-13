@@ -1,0 +1,24 @@
+## item/block/fluid that isn't registered (23)
+  allthemodium: allthemodium:allthemodium_bow
+  allthemodium: allthemodium:unobtainium_crossbow
+  allthemodium: allthemodium:vibranium_shield
+  basic_power: productivebees:configurable_bee
+  basic_tools: irons_spellbooks:counterspell
+  chapter_2_the_star: irons_spellbooks:invisibility
+  chapter_2_the_star: irons_spellbooks:wither_skull
+  chapter_2_the_star: productivebees:configurable_bee
+  elmystical_agriculturerr: productivebees:configurable_bee
+  forbidden__arcanus: productivebees:configurable_bee
+  iron_spells_and_spellbooks: irons_spellbooks:blaze_storm
+  iron_spells_and_spellbooks: irons_spellbooks:blood_slash
+  iron_spells_and_spellbooks: irons_spellbooks:blood_step
+  iron_spells_and_spellbooks: irons_spellbooks:chain_creeper
+  iron_spells_and_spellbooks: irons_spellbooks:counterspell
+  iron_spells_and_spellbooks: irons_spellbooks:echoing_strikes
+  iron_spells_and_spellbooks: irons_spellbooks:fang_strike
+  iron_spells_and_spellbooks: irons_spellbooks:fang_ward
+  iron_spells_and_spellbooks: irons_spellbooks:frostbite
+  iron_spells_and_spellbooks: irons_spellbooks:ray_of_siphoning
+  iron_spells_and_spellbooks: irons_spellbooks:summon_vex
+  mekanism_reactors: mekanism:antimatter
+  mekanism_reactors: mekanism:fissile_fuel
