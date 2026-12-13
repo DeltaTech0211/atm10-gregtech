@@ -1,4 +1,7 @@
-# Notes for Claude
+# Notes for Claude: Delta's ATM10/GREG project
+
+"Run Delta's ATM10/GREG project" means: `bash run.sh`, then wait for "joined the game" in the instance's
+`logs/latest.log` and check for crash reports. Run in-game commands with `bash console.sh "<command>"`.
 
 This repo is the installer that adds GregTech (from the TeezTech fork) to a regular ATM10 Prism instance. Read
 `README.md` first.

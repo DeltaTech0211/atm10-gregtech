@@ -1,9 +1,20 @@
-# ATM10 + GregTech
+# Delta's ATM10/GREG project
 
 Adds GregTech CEu Modern to a regular **All the Mods 10** Prism instance, using the GregTech layer from
 [TeezTech](https://github.com/DeltaTech0211/TeezTech) (ATM10 *To the Sky* + GregTech) without its skyblock parts.
 
 > **Private.** The jars and most TeezTech/ATM scripts this pulls in are All Rights Reserved. Keep this repo private.
+
+## Running it
+
+`bash run.sh` launches the instance straight into **New World** (`bash run.sh "Other World"` for another one).
+It closes a running game first.
+
+## Console (singleplayer RCON stand-in)
+
+`bash console.sh "time set day" "locate structure minecraft:village_plains"` runs commands in the open world as the
+server and prints the game's replies. It goes through `overlay/kubejs/server_scripts/zz_console_bridge.js`, which
+reads `kubejs/console/in.json` once a second and writes `out.json`. Files only, nothing listens on the network.
 
 ## How it's applied
 
@@ -50,6 +61,8 @@ Prism setting (Edit Instance → Settings → Custom commands):
 
 | File | What |
 |---|---|
+| `run.sh` | launches the game into a world |
+| `console.sh` | runs commands in the open world through the console bridge |
 | `prelaunch.sh` | Prism pre-launch hook: runs `install.sh`, logs to `prelaunch.log` |
 | `install.sh` | applies everything |
 | `ftb_essentials.py` | FTB Essentials: no /rtp or /back cooldown, /back any time, 50 homes |
