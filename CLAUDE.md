@@ -8,9 +8,11 @@ This repo is the installer that adds GregTech (from the TeezTech fork) to a regu
 
 - Every change to the instance goes into `install.sh` or a script it calls, never only into the instance: the
   instance's Prism pre-launch command re-runs `install.sh` on every launch, and Prism modpack updates overwrite files.
+- Helper scripts are JavaScript (CommonJS, Node.js built-ins only, no npm packages); shared helpers live in
+  `port_quests.js`. install.sh calls Node by full path, since Prism may have started before Node was on PATH.
 - Keep every step idempotent. Run `bash install.sh` twice; the second run must change no files.
 - The instance blocks FTB Quests from writing quest files, so quest fixes are edits to the files on disk
-  (`port_quests.py` for the GT chapters, `fix_quests.py` for ATM10's own). Quest files are CRLF and tab-indented.
+  (`port_quests.js` for the GT chapters, `fix_quests.js` for ATM10's own). Quest files are CRLF and tab-indented.
 - FTB Quests Lang Splitter merges `lang/<locale>/**` into `lang/<locale>.snbt` on first load; once that file exists it
   is the live one.
 - New quest IDs: 16 hex digits starting 0-7.

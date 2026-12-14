@@ -5,19 +5,24 @@ set -euo pipefail
 A="${INST_MC_DIR:-$APPDATA/PrismLauncher/instances/All the Mods 10 - ATM10/minecraft}"
 D="$A/kubejs/console"
 LOG="$A/logs/latest.log"
+NODE="${NODE:-$(command -v node || echo "/c/Program Files/nodejs/node.exe")}"
 mkdir -p "$D"
 
-seq=$(python -I -c "import json,sys,time
-try: print(max(int(json.load(open(sys.argv[1]))['seq']) + 1, int(time.time())))
-except Exception: print(int(time.time()))" "$D/in.json")
+# seq: a Unix timestamp, above the last request's (the bridge never replays requests older than its start)
+seq=$("$NODE" -e '
+const fs = require("fs"); const now = Math.floor(Date.now() / 1000)
+let last = 0; try { last = Number(JSON.parse(fs.readFileSync(process.argv[1], "utf8")).seq) + 1 } catch (e) {}
+console.log(Math.max(last || 0, now))' "$D/in.json")
 lines=$(wc -l < "$LOG")
-python -I -c "import json,sys; json.dump({'seq': int(sys.argv[1]), 'commands': sys.argv[3:]}, open(sys.argv[2], 'w'))" \
-    "$seq" "$D/in.json" "$@"
+"$NODE" -e '
+const [file, seq, ...commands] = process.argv.slice(1)
+require("fs").writeFileSync(file, JSON.stringify({ seq: Number(seq), commands }))' "$D/in.json" "$seq" "$@"
 
 for _ in $(seq 1 ${CONSOLE_TIMEOUT:-60}); do
     sleep 1
-    if python -I -c "import json,sys; sys.exit(0 if json.load(open(sys.argv[1]))['seq'] == int(sys.argv[2]) else 1)" \
-        "$D/out.json" "$seq" 2>/dev/null; then
+    if "$NODE" -e '
+try { process.exit(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).seq === Number(process.argv[2]) ? 0 : 1) }
+catch (e) { process.exit(1) }' "$D/out.json" "$seq"; then
         sleep 1
         tail -n +"$((lines + 1))" "$LOG" | grep -vE "^\s*$" | grep -E "\[console\] >|\[net\.minecraft\.server\.MinecraftServer/\]" \
             | sed -E -e 's/^\[[^]]*\] \[[^]]*\] \[[^]]*\]: //' -e 's/^server_scripts:[^ ]* //' -e 's/^\[console\] //'

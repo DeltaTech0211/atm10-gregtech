@@ -14,6 +14,8 @@ REPO="${REPO:-/c/Users/Everett/Projects/TeezTech}"   # clone of the TeezTech for
 A="${INST_MC_DIR:-$APPDATA/PrismLauncher/instances/All the Mods 10 - ATM10/minecraft}"
 R="$REPO/kubejs"
 K="$A/kubejs"
+# Node.js runs the helper scripts; full path because Prism may have started before Node was on PATH
+NODE="${NODE:-$(command -v node || echo "/c/Program Files/nodejs/node.exe")}"
 
 echo "== mods"
 # GTCEu 8 (TeezTech's build), GeOre, and gregsky_compat recompiled for ATM10's FTB Quests (compat-patch/)
@@ -44,8 +46,8 @@ cp "$REPO"/config/extendedcrafting/singularities/*.json "$A/config/extendedcraft
 sed -i 's|"tag": "c:coal"|"item": "minecraft:coal"|' "$A/config/extendedcrafting/singularities/coal.json"
 # AllTheLeaks locks recipe ItemStacks; GT electric items write to theirs and crash the server on world load
 sed -i 's/"ingredientDedupe": true/"ingredientDedupe": false/' "$A/config/alltheleaks.json"
-python -I "$HERE/merge_configs.py" "$REPO/config/almostunified" "$A/config/almostunified"
-python -I "$HERE/ftb_essentials.py" "$A/config/ftbessentials.snbt"
+"$NODE" "$HERE/merge_configs.js" "$REPO/config/almostunified" "$A/config/almostunified"
+"$NODE" "$HERE/ftb_essentials.js" "$A/config/ftbessentials.snbt"
 
 echo "== kubejs scripts"
 mkdir -p "$K/startup_scripts/gregsky" "$K/server_scripts/gregsky" "$K/server_scripts/mods/geore"
@@ -80,7 +82,7 @@ echo "== kubejs assets"
 mkdir -p "$K/assets/gtceu" "$K/assets/teeztech"
 cp -r "$R/assets/gtceu/." "$K/assets/gtceu/"
 cp -r "$R/assets/teeztech/." "$K/assets/teeztech/"
-python -I "$HERE/copy_assets.py" "$R/startup_scripts/gregsky" "$R/assets/kubejs" "$K/assets/kubejs"
+"$NODE" "$HERE/copy_assets.js" "$R/startup_scripts/gregsky" "$R/assets/kubejs" "$K/assets/kubejs"
 # ATM10 ships the MI quest pictures in "ModernIndustrialization"; resource paths must be lowercase, so they never load
 D="$K/assets/atm/textures/questpics"
 if ls "$D" 2>/dev/null | grep -qx ModernIndustrialization; then
@@ -88,11 +90,11 @@ if ls "$D" 2>/dev/null | grep -qx ModernIndustrialization; then
 fi
 
 echo "== ATM10 script edits"
-python -I "$HERE/edit_atm10.py" "$K"
+"$NODE" "$HERE/edit_atm10.js" "$K"
 
 echo "== quests"
-python -I "$HERE/port_quests.py" "$REPO/config/ftbquests/quests" "$A/config/ftbquests/quests"
-python -I "$HERE/fix_quests.py" "$A/config/ftbquests/quests"
-python -I "$HERE/port_star.py" "$REPO/config/ftbquests/quests" "$A/config/ftbquests/quests"
+"$NODE" "$HERE/port_quests.js" "$REPO/config/ftbquests/quests" "$A/config/ftbquests/quests"
+"$NODE" "$HERE/fix_quests.js" "$A/config/ftbquests/quests"
+"$NODE" "$HERE/port_star.js" "$REPO/config/ftbquests/quests" "$A/config/ftbquests/quests"
 
 echo "done"
