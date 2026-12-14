@@ -43,6 +43,13 @@ Prism setting (Edit Instance → Settings → Custom commands):
 - **Harder:** GregTech's hard vanilla recipes are on (iron, glass, paper, charcoal, flint and steel, redstone).
 - **Quests:** the GregTech chapter group (Getting Started → UHV, The GregStar, Milestones), reworded for normal ore
   veins. The GregStar follows ATM10's ATM Star quest.
+- **ATM Star (harder, mixed):** Extended Crafting (`jars/`) adds TTS's 19 singularities (25,000 of a material each in
+  the Quantum Compressor). The ATM Star is TTS's 9x9 Ultimate Table recipe: 8 singularities and the Ultimate
+  Singularity (all 19), with ATM10's heavier parts in place of plain metal blocks, plus the Patrick Star, creative
+  essence and Dimensional Seed (`overlay/kubejs/server_scripts/gregsky/atm_star.js`). ATM10's plain Star Altar route is
+  gone; its fragment route also needs the Ultimate Singularity. `port_star.py` adds TTS's singularity quests under the
+  ATM Star quest, which now depends on them. The coal singularity uses `minecraft:coal` (`c:coal` is empty here).
+- **Quest book order:** the GregTech group comes right after Main Questline.
 - **ATM10 edits:** Greg Star recipes and JEI entry unhidden.
 
 ## Fixes for crashes and broken things
@@ -70,6 +77,7 @@ Prism setting (Edit Instance → Settings → Custom commands):
 | `copy_assets.py` | copies textures, models and names for the KubeJS items GT scripts register |
 | `edit_atm10.py` | comments out ATM10's Greg Star removals |
 | `port_quests.py` | ports the GT quest chapters and fixes their wording, order and titles |
+| `port_star.py` | adds TTS's singularity quests to ATM10's ATM Star chapter |
 | `fix_quests.py` | fixes ATM10's own broken quest references |
 | `audit_quests.py` | checks the quest book for broken dependencies, items, textures, titles and reward tables |
 | `registry_dump.js` | temporary KubeJS script for the audit: dumps registered IDs when a world loads |

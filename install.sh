@@ -36,6 +36,12 @@ for k in hardIronRecipes hardGlassRecipes nerfPaperCrafting hardAdvancedIronReci
     sed -i -E "s/^(  $k:) false/\1 true/" "$A/config/gtceu.yaml"
 done
 cp "$REPO/config/geore-common.toml" "$REPO/config/geore-client.toml" "$A/config/"
+# Extended Crafting (jars/): TTS's 19 singularities for the harder ATM Star (overlay/.../gregsky/atm_star.js)
+cp "$REPO/config/extendedcrafting-common.toml" "$A/config/"
+mkdir -p "$A/config/extendedcrafting/singularities"
+cp "$REPO"/config/extendedcrafting/singularities/*.json "$A/config/extendedcrafting/singularities/"
+# c:coal is empty in ATM10, which would make the coal singularity (and so the Ultimate Singularity) uncraftable
+sed -i 's|"tag": "c:coal"|"item": "minecraft:coal"|' "$A/config/extendedcrafting/singularities/coal.json"
 # AllTheLeaks locks recipe ItemStacks; GT electric items write to theirs and crash the server on world load
 sed -i 's/"ingredientDedupe": true/"ingredientDedupe": false/' "$A/config/alltheleaks.json"
 python -I "$HERE/merge_configs.py" "$REPO/config/almostunified" "$A/config/almostunified"
@@ -87,5 +93,6 @@ python -I "$HERE/edit_atm10.py" "$K"
 echo "== quests"
 python -I "$HERE/port_quests.py" "$REPO/config/ftbquests/quests" "$A/config/ftbquests/quests"
 python -I "$HERE/fix_quests.py" "$A/config/ftbquests/quests"
+python -I "$HERE/port_star.py" "$REPO/config/ftbquests/quests" "$A/config/ftbquests/quests"
 
 echo "done"

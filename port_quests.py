@@ -12,6 +12,7 @@ import re
 import sys
 
 GT_GROUP = "1DA67E79B40AB130"
+MAIN_GROUP = "2084F3F6FB861C5B"  # ATM10 "Main Questline"
 CHAPTERS = ["an_introduction", "steam_age", "low_voltage", "medium_voltage", "high_voltage", "extreme_voltage",
             "insane_voltage", "ludicrous_voltage", "zero_point_module", "ultimate_voltage", "ultra_high_voltage",
             "circuits", "gregstar"]
@@ -160,12 +161,19 @@ def main(src, dst):
     # chapter group
     groups_path = os.path.join(dst, "chapter_groups.snbt")
     groups = read(groups_path)
-    if GT_GROUP not in groups:
-        nl = "\r\n" if "\r\n" in groups else "\n"
-        i = groups.rindex("]")
-        j = groups.rindex(nl, 0, i) + len(nl)
-        groups = groups[:j] + f'\t\t{{ id: "{GT_GROUP}" }}' + nl + groups[j:]
-        write(groups_path, groups)
+    nl = "\r\n" if "\r\n" in groups else "\n"
+    entry = f'\t\t{{ id: "{GT_GROUP}" }}' + nl
+    # the GregTech group goes right after ATM10's Main Questline group
+    new = groups.replace(entry, "")
+    main = new.find(f'{{ id: "{MAIN_GROUP}" }}')
+    if main < 0:
+        i = new.rindex("]")
+        j = new.rindex(nl, 0, i) + len(nl)
+    else:
+        j = new.index(nl, main) + len(nl)
+    new = new[:j] + entry + new[j:]
+    if new != groups:
+        write(groups_path, new)
 
     # lang (en_us; other languages fall back to it)
     sl, dl = os.path.join(src, "lang", "en_us"), os.path.join(dst, "lang", "en_us")
